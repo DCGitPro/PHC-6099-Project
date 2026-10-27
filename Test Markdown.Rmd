@@ -1,0 +1,18 @@
+---
+title: "Test Markdown"
+author: "Daniel Chen"
+date: "2026-10-27"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+#This is a test
+#This is a second test
+```
+
+
+
