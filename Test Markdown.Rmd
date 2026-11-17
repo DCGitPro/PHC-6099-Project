@@ -10,11 +10,49 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 ```{r}
-#This is a test
-#This is a second test
-#This is a third test
-#This is PFAS Man 8
-#This is a 4th test
+```{r}
+ArnoldOVA <- function (values, groups) {
+
+count <- table(groups)
+groupmean <- tapply(values,groups,mean) #Each groups mean
+allmean <- mean(values)
+k <- length(groupmean)
+N <- length(values)
+
+#SSB
+SSB <- sum(count * (groupmean - allmean)^2)
+
+#SSW
+vari <- tapply(values, groups, var)
+SSW <- sum((count - 1) * vari)
+
+#For the F_statistic
+MSB <- SSB/(k - 1)
+MSW <- SSW/(N - k)
+Fstat <- MSB/MSW
+
+#For the p-value
+p_val <- pf(Fstat, k -1, N - k, lower.tail = FALSE)
+
+#Assumptions
+
+# 1. Is the data of groups you are comparing normal, it should be for ANOVA; therefore, this output should be greater than 0.05
+
+p <- tapply(values, groups, function(x) shapiro.test(x)$p.value)
+if (any(p < 0.05)) warning("Data is not normal")
+
+# 2. There should be equal variance across groups: the largest group standard deviation should be less than twice the smallest
+
+SD <- tapply(values, groups, sd)
+if (max(SD) - 2*min(SD) > 0) warning("Variance is not equal across groups")
+
+# 3. Groups must be independent
+
+#Output
+c(p = p_val, F = Fstat, SSB = SSB, SSW = SSW)
+}
+ArnoldOVA(data$Sepal.Length,data$Species)
+```
 ```
 
 
