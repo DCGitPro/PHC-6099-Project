@@ -1,6 +1,6 @@
 ---
-title: "Test Markdown"
-author: "Daniel Chen"
+title: "PHC6099 Capstone Project"
+author: "Daniel Chen & Jack Arnold"
 date: "2026-10-27"
 output: html_document
 ---
@@ -9,7 +9,6 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r}
 ```{r}
 ArnoldOVA <- function (values, groups) {
 
@@ -52,7 +51,6 @@ if (max(SD) - 2*min(SD) > 0) warning("Variance is not equal across groups")
 c(p = p_val, F = Fstat, SSB = SSB, SSW = SSW)
 }
 ArnoldOVA(data$Sepal.Length,data$Species)
-```
 ```
 
 
