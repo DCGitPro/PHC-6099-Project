@@ -33,6 +33,7 @@ Fstat <- MSB/MSW
 #For the p-value
 p_val <- pf(Fstat, k -1, N - k, lower.tail = FALSE)
 
+
 #Assumptions
 
 # 1. Is the data of groups you are comparing normal, it should be for ANOVA; therefore, this output should be greater than 0.05
