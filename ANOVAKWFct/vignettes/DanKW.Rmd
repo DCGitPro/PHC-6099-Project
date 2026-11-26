@@ -1,0 +1,23 @@
+---
+title: "Using DanKW to Conduct Kruskal-Wallis Test"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DanKW}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+This vignette will introduce you to how to use the DanKW function in the ANOVAKWFct package. This function is used to execute a Kruskal-Wallis statistical test on a set of numerical values divided into groups.
+
+```{r setup}
+library(ANOVAKWFct)
+```
+
+The inputs for the function are the data set, the values variable name in string format (in quotation marks), the group variable name in string format, and the alpha level for significance testing. For example, a way to use the function is the following - DanKW(iris, "Sepal.Length", "Species", 0.05).
