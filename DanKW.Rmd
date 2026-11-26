@@ -428,37 +428,42 @@ if(p_value<0.001) {
   p_display <- as.character(round(p_value, 3))
 }
 
-print(p_value)
-print(p_display)
-
-core_stats <- c(H = HCorr, 
-                df = df, 
-                alpha = alpha)
-
-print(core_stats)
-
 if(p_value<alpha) { 
   test_result <- "Reject null - significant difference between groups"
 } else {
   test_result <- "Fail to reject null - nonsignificant difference between groups"
 }
 
-print(test_result)
+all_stats <- list( 
+                  p = p_value, 
+                  "Displayed p-value" = p_display,
+                  H = HCorr, 
+                  df = df, 
+                  alpha = alpha,
+                  "Hypothesis Testing" = test_result,
+                  N = N,
+                  k = k,
+                  "Group Sizes" = group_size,
+                  "Median Values" = tapply(outcome_valid, group_valid, median),
+                  "Mean Ranks" = tapply(ranks, group_valid, mean)
+                 )
 
-descriptive_stats <- list(
-                        N = N,
-                        k = k,
-                        "Group Sizes" = group_size,
-                        "Median Values" = tapply(outcome_valid, group_valid, median),
-                        "Mean Ranks" = tapply(ranks, group_valid, mean)
-                        )
-
-print(descriptive_stats)
+print(all_stats)
 }
 
 DChenKW(iris,"Sepal.Length","Species", 0.05)
+DCKW_result <- DChenKW(iris,"Sepal.Length","Species", 0.05)
+
+kruskal.test(iris$Sepal.Length, iris$Species)
 kw_result <- kruskal.test(iris$Sepal.Length, iris$Species)
 kw_result$p.value
+
+print(DCKW_result$p)
+
+all.equal(
+  kw_result$p.value,
+  pchisq(DCKW_result$H, df = DCKW_result$df, lower.tail = FALSE)
+)
 ```
 
 
