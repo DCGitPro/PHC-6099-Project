@@ -12,7 +12,25 @@ knitr::opts_chunk$set(echo = TRUE)
 ```{r}
 ArnoldOVA <- function (values, groups) {
 
+if (!is.numeric(values)) 
+  stop(" Your values must be numeric")
+
+if (length(unique(groups)) < 2) 
+  stop("groups must have at least 2 categories")
+
+if (anyNA(values)) 
+  stop("Values cannot contain missing values")
+  
+if (anyNA(groups)) 
+  stop("Some value(s) are missing a group. Groups cannot contain missing values")
+
+if (length(values) != length(groups)) 
+  stop("The values must have equal entries across groups")
+
 count <- table(groups)
+if (min(count) < 3) 
+  stop("Each group must contain atleast 3 values")
+
 groupmean <- tapply(values,groups,mean) #Each groups mean
 allmean <- mean(values)
 k <- length(groupmean)
@@ -49,9 +67,8 @@ if (max(SD) - 2*min(SD) > 0) warning("Variance is not equal across groups")
 # 3. Groups must be independent
 
 #Output
-c(p = p_val, F = Fstat, SSB = SSB, SSW = SSW)
+c(p = p_val, F = Fstat, df_between = k - 1, df_within = N - k, SSB = SSB, SSW = SSW)
 }
-ArnoldOVA(data$Sepal.Length,data$Species)
 ```
 
 
