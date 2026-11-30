@@ -1,0 +1,70 @@
+---
+title: "Introduction to ANOVAKWFct"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to ANOVAKWFct}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+ANOVAKWFct package has two functions for testing group differences when there are 3 or more groups. ArnoldOVA function runs a one way ANOVA test assuming all groups are normally distributed. DanKW function runs a Kruskal-Wallis test for not normal data.
+
+
+```{r setup}
+library(ANOVAKWFct)
+```
+
+# ArnoldOVA
+
+Give `ArnoldOVA()` values and their groups in that order, with numeric vectors of values. The example shows `ArnoldOVA()` to compare sepal length of the three iris species from the iris data set.
+
+```{r}
+ArnoldOVA(iris$Sepal.Length, iris$Species)
+```
+
+The `ArnoldOVA()` outputs a p-value, F statistic, two degrees of freedom (k - 1 and N - k, where k is the number of groups and N is the total sample size), the between-group (SSB), and within-group (SSW) sums of squares.
+
+The outputs match base R function of `aov()`:
+
+```{r}
+summary(aov(Sepal.Length ~ Species, data = iris))
+```
+
+`ArnoldOVA()` stops if values are not numeric, presence of missing values and/or groups entries, fewer than 2 groups, or if any group has fewer than 3 values.
+
+A warning is given if it fails the Shapiro-Wilk normality test by showing significance (p < 0.05), or if the largest group standard deviation is more than twice the smallest.
+
+# DanKW
+
+Give `DanKW()` the data set, the name of the column containing values, the name of the column with groups, and an alpha level.
+
+```{r}
+DanKW(iris, "Sepal.Length", "Species", 0.05)
+```
+
+The output includes the p-value, H statistic (corrected for ties), degrees of freedom, decision at the chosen alpha, as well as the size, median, and mean rank of each group. Missing values are dropped before the test.
+
+It will stop if values are not numeric (but allows for an ordered factor), groups are not a factor or text, has less than 2 groups, every value is the same, or if missing values remove all data and results in less than two groups.
+
+It will warn if a group has fewer than 5 observations, as the p-value is required from chi-squared distribution which accuracy improves when size is larger.
+
+# Example
+
+Using the Iris data set, petal width breaks the ANOVA assumptions, so `ArnoldOVA()` warns:
+
+```{r}
+ArnoldOVA(iris$Petal.Width, iris$Species)
+```
+
+To apply the appropriate statistical test in this instance, the Kruskal-Wallis test would be used.
+
+```{r}
+DanKW(iris, "Petal.Width", "Species", 0.05)
+```

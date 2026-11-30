@@ -10,8 +10,8 @@ A data frame with 150 rows and 5 variables:
 \item{Species}{Name of flower species}
 \item{Sepal.Length}{Length of flower sepals}
 \item{Sepal.Width}{Width of flower sepals}
-\item{Petal.Length}{Length of flower Petals}
-\item{Petal.Width}{Width of flower sepals}
+\item{Petal.Length}{Length of flower petals}
+\item{Petal.Width}{Width of flower petals}
 }
 }
 \source{

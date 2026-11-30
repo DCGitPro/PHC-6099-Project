@@ -12,7 +12,6 @@
 
 DanKW <- function(data, value, group, alpha) {
 
-    options(scipen = 999)
 
     outcome <- data[[value]]
     grouping <- data[[group]]
