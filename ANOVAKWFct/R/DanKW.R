@@ -124,8 +124,6 @@ DanKW <- function(data, value, group, alpha) {
     tied_ranks <- rank_count[rank_count > 1]
 
     # Calculate C
-    tied_n <- nrow(tied_ranks)
-
     total3 <- sum(tied_ranks^3 - tied_ranks)
 
 
