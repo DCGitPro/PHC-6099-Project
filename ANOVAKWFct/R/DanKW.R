@@ -12,7 +12,6 @@
 
 DanKW <- function(data, value, group, alpha) {
 
-
     outcome <- data[[value]]
     grouping <- data[[group]]
 
