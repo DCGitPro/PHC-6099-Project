@@ -63,7 +63,7 @@ Using the Iris data set, petal width breaks the ANOVA assumptions, so `ArnoldOVA
 ArnoldOVA(iris$Petal.Width, iris$Species)
 ```
 
-To apply the appropriate statistical test in this instance, the Kruskal-Wallis test would be used.
+To apply the appropriate statistical test in this instance, the Kruskal-Wallis test would be used so DanKW was used.
 
 ```{r}
 DanKW(iris, "Petal.Width", "Species", 0.05)

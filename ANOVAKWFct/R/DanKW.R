@@ -192,3 +192,4 @@ DanKW <- function(data, value, group, alpha) {
 
     print(all_stats)
 }
+
